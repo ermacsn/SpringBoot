@@ -4,16 +4,16 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 public class MainController {
 
-    @RequestMapping("/home")
+    @RequestMapping("/home/{color}")
     public String home(
-            @RequestParam(required = true) String name, 
-            @RequestParam(required = true) String color, 
+            @PathVariable String color,
             Model page) {
-        page.addAttribute("username", name);
+        page.addAttribute("username", "kaaty");
         page.addAttribute("color", color);
         return "home.html";
     }
